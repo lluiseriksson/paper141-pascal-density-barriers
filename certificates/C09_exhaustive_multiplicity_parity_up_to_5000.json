@@ -1,0 +1,31 @@
+{
+  "mode": "MULTIPLICITY_PARITY_AND_RESIDUE_MONOTONICITY",
+  "name": "C09_exhaustive_multiplicity_parity_up_to_5000",
+  "payload": {
+    "E2_up_to_5000": [
+      120,
+      210,
+      1540,
+      3003
+    ],
+    "N_eq_3": [
+      6,
+      20,
+      70,
+      252,
+      924,
+      3432
+    ],
+    "N_eq_4_count": 133,
+    "central_binomials": [
+      6,
+      20,
+      70,
+      252,
+      924,
+      3432
+    ],
+    "limit": 5000
+  },
+  "sha256": "c4fb3ddee2bc7012396552a2e1e88ab215a2e419139aa7068cd21be69047714a"
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "FALLING_FACTORIAL_AND_OVERSHOOT",
+  "name": "C01_centered_fallfact_sandwich_grid",
+  "payload": {
+    "all_sandwiched": true,
+    "k_range": [
+      2,
+      8
+    ],
+    "pairs_verified": 105
+  },
+  "sha256": "f6b69f5b9a6462dc6386c6fd998f307ba9673c87c25f5eb71a45b95522dedb6d"
+}

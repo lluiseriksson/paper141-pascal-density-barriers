@@ -1,0 +1,49 @@
+{
+  "mode": "FALLING_FACTORIAL_AND_OVERSHOOT",
+  "name": "C02_diagonal_count_and_quadratic_overshoot",
+  "payload": {
+    "rows": [
+      {
+        "K_max": 11,
+        "P2_exact": 1740,
+        "bias_corrected_diff": -2,
+        "log10_x": 6,
+        "theoretical_min_overshoot": 65,
+        "unshifted_overshoot": 93
+      },
+      {
+        "K_max": 16,
+        "P2_exact": 47351,
+        "bias_corrected_diff": -7,
+        "log10_x": 9,
+        "theoretical_min_overshoot": 135,
+        "unshifted_overshoot": 192
+      },
+      {
+        "K_max": 21,
+        "P2_exact": 1436120,
+        "bias_corrected_diff": -7,
+        "log10_x": 12,
+        "theoretical_min_overshoot": 230,
+        "unshifted_overshoot": 333
+      },
+      {
+        "K_max": 26,
+        "P2_exact": 44920576,
+        "bias_corrected_diff": -13,
+        "log10_x": 15,
+        "theoretical_min_overshoot": 350,
+        "unshifted_overshoot": 506
+      },
+      {
+        "K_max": 31,
+        "P2_exact": 1416117639,
+        "bias_corrected_diff": -16,
+        "log10_x": 18,
+        "theoretical_min_overshoot": 495,
+        "unshifted_overshoot": 719
+      }
+    ]
+  },
+  "sha256": "7080d03900d0747ab987ec6da8f735902bd5e3bc991e4623f83188e2dc017de3"
+}

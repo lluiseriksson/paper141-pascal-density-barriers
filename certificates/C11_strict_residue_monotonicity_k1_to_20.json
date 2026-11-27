@@ -1,0 +1,34 @@
+{
+  "mode": "MULTIPLICITY_PARITY_AND_RESIDUE_MONOTONICITY",
+  "name": "C11_strict_residue_monotonicity_k1_to_20",
+  "payload": {
+    "k_checked": 20,
+    "sample_ratios": [
+      {
+        "k": 1,
+        "ratio_rhs_over_lhs": "2"
+      },
+      {
+        "k": 2,
+        "ratio_rhs_over_lhs": "81/32"
+      },
+      {
+        "k": 3,
+        "ratio_rhs_over_lhs": "524288/177147"
+      },
+      {
+        "k": 4,
+        "ratio_rhs_over_lhs": "457763671875/137438953472"
+      },
+      {
+        "k": 5,
+        "ratio_rhs_over_lhs": "682326912718312833024/186264514923095703125"
+      },
+      {
+        "k": 6,
+        "ratio_rhs_over_lhs": "13258654229298267358895116908005/3341873634710933516959711494144"
+      }
+    ]
+  },
+  "sha256": "d9bf71564ca54f2632ffe60ef48659c70205a7a3b28f083959c0787e95179046"
+}

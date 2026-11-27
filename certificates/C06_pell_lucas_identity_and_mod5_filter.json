@@ -1,0 +1,16 @@
+{
+  "mode": "PELL_LUCAS_CLASSIFICATION_AND_PINNING",
+  "name": "C06_pell_lucas_identity_and_mod5_filter",
+  "payload": {
+    "m_checked": 26,
+    "odd_j_mod5_hits": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11
+    ]
+  },
+  "sha256": "c4a1b42e7f417e77974d410ccb3fca2ec597b71e901a0e19dc919c07bc364211"
+}

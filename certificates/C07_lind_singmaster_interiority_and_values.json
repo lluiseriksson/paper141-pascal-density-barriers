@@ -1,0 +1,42 @@
+{
+  "mode": "PELL_LUCAS_CLASSIFICATION_AND_PINNING",
+  "name": "C07_lind_singmaster_interiority_and_values",
+  "payload": {
+    "rows": [
+      {
+        "b_i_digits": 4,
+        "i": 1,
+        "interior_gap": 2,
+        "k_i": 5,
+        "n_i": 15
+      },
+      {
+        "b_i_digits": 29,
+        "i": 2,
+        "interior_gap": 23,
+        "k_i": 39,
+        "n_i": 104
+      },
+      {
+        "b_i_digits": 205,
+        "i": 3,
+        "interior_gap": 167,
+        "k_i": 272,
+        "n_i": 714
+      },
+      {
+        "i": 4,
+        "interior_gap": 1154,
+        "k_i": 1869,
+        "n_i": 4895
+      },
+      {
+        "i": 5,
+        "interior_gap": 7919,
+        "k_i": 12815,
+        "n_i": 33552
+      }
+    ]
+  },
+  "sha256": "b03f1cad6eb429a6751e69bfc4ed26ead50bfcbf0cd4cac973f0a0cf43fb6260"
+}

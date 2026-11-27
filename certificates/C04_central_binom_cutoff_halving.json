@@ -1,0 +1,10 @@
+{
+  "mode": "FALLING_FACTORIAL_AND_OVERSHOOT",
+  "name": "C04_central_binom_cutoff_halving",
+  "payload": {
+    "k_checked": 20,
+    "max_k_at_1e18": 31,
+    "naive_log2_1e18": 59
+  },
+  "sha256": "2523bafa71f09ff0a036431c05e51e02be167d068192dcf54aa8902e4bde960c"
+}

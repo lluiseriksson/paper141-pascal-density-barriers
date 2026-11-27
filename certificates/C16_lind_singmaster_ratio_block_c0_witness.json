@@ -1,0 +1,10 @@
+{
+  "mode": "PELLIAN_I24_AND_RATIO_BLOCKS",
+  "name": "C16_lind_singmaster_ratio_block_c0_witness",
+  "payload": {
+    "b1": 3003,
+    "b1_over_b2_lt_1e_minus_24": true,
+    "b2_digits": 29
+  },
+  "sha256": "8c1b267e525c07364c40894e08f2b3e58e38a57a500b075c90b7e111efef4ed8"
+}

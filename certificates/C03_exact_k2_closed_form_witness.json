@@ -1,0 +1,9 @@
+{
+  "mode": "FALLING_FACTORIAL_AND_OVERSHOOT",
+  "name": "C03_exact_k2_closed_form_witness",
+  "payload": {
+    "all_exact": true,
+    "x_max_checked": 200
+  },
+  "sha256": "24ec76cfdb147e0cc8d8aec437da65d33a33e97e577762cb080d584f61929dae"
+}

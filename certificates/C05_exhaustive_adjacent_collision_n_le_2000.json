@@ -1,0 +1,23 @@
+{
+  "mode": "PELL_LUCAS_CLASSIFICATION_AND_PINNING",
+  "name": "C05_exhaustive_adjacent_collision_n_le_2000",
+  "payload": {
+    "all_solutions": [
+      [
+        15,
+        5
+      ],
+      [
+        104,
+        39
+      ],
+      [
+        714,
+        272
+      ]
+    ],
+    "matches_lind_singmaster_exact": true,
+    "n_max": 2000
+  },
+  "sha256": "046d4bf38e74ddde5f553469f8f7f80c0aa04f9e0bdf286aa16483f452cc629b"
+}

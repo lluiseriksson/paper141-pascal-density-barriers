@@ -1,0 +1,78 @@
+{
+  "mode": "PELLIAN_I24_AND_RATIO_BLOCKS",
+  "name": "C13_pellian_I24_recurrence_and_exponential_gap",
+  "payload": {
+    "m_checked": 16,
+    "sample_rows": [
+      {
+        "X_m": 1,
+        "Y_m": 1,
+        "m": 0,
+        "u": 1,
+        "v_if_c24": 3
+      },
+      {
+        "X_m": 3,
+        "Y_m": 5,
+        "m": 1,
+        "u": 2,
+        "v_if_c24": 4
+      },
+      {
+        "X_m": 11,
+        "Y_m": 19,
+        "m": 2,
+        "u": 6,
+        "v_if_c24": 6
+      },
+      {
+        "X_m": 41,
+        "Y_m": 71,
+        "m": 3,
+        "u": 21,
+        "v_if_c24": 10
+      },
+      {
+        "X_m": 153,
+        "Y_m": 265,
+        "m": 4,
+        "u": 77,
+        "v_if_c24": null
+      },
+      {
+        "X_m": 571,
+        "Y_m": 989,
+        "m": 5,
+        "u": 286,
+        "v_if_c24": null
+      },
+      {
+        "X_m": 2131,
+        "Y_m": 3691,
+        "m": 6,
+        "u": 1066,
+        "v_if_c24": null
+      },
+      {
+        "X_m": 7953,
+        "Y_m": 13775,
+        "m": 7,
+        "u": 3977,
+        "v_if_c24": null
+      },
+      {
+        "X_m": 29681,
+        "Y_m": 51409,
+        "m": 8,
+        "u": 14841,
+        "v_if_c24": null
+      }
+    ],
+    "unique_v_ge_8_witness": {
+      "u": 21,
+      "v": 10,
+      "val": 210
+    }
+  },
+  "sha256": "173cf1f90ad8e95aa39db009c8afed2a51baa64bc88954539fbd71455ec79cd1"
+}

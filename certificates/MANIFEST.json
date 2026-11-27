@@ -1,0 +1,92 @@
+{
+  "ast_audit": {
+    "ast_nodes": 4313,
+    "file": "verify_pascal_barriers.py",
+    "violations": 0
+  },
+  "certificate_count": 16,
+  "certificates": [
+    {
+      "mode": "FALLING_FACTORIAL_AND_OVERSHOOT",
+      "name": "C01_centered_fallfact_sandwich_grid",
+      "sha256": "f6b69f5b9a6462dc6386c6fd998f307ba9673c87c25f5eb71a45b95522dedb6d"
+    },
+    {
+      "mode": "FALLING_FACTORIAL_AND_OVERSHOOT",
+      "name": "C02_diagonal_count_and_quadratic_overshoot",
+      "sha256": "7080d03900d0747ab987ec6da8f735902bd5e3bc991e4623f83188e2dc017de3"
+    },
+    {
+      "mode": "FALLING_FACTORIAL_AND_OVERSHOOT",
+      "name": "C03_exact_k2_closed_form_witness",
+      "sha256": "24ec76cfdb147e0cc8d8aec437da65d33a33e97e577762cb080d584f61929dae"
+    },
+    {
+      "mode": "FALLING_FACTORIAL_AND_OVERSHOOT",
+      "name": "C04_central_binom_cutoff_halving",
+      "sha256": "2523bafa71f09ff0a036431c05e51e02be167d068192dcf54aa8902e4bde960c"
+    },
+    {
+      "mode": "PELL_LUCAS_CLASSIFICATION_AND_PINNING",
+      "name": "C05_exhaustive_adjacent_collision_n_le_2000",
+      "sha256": "046d4bf38e74ddde5f553469f8f7f80c0aa04f9e0bdf286aa16483f452cc629b"
+    },
+    {
+      "mode": "PELL_LUCAS_CLASSIFICATION_AND_PINNING",
+      "name": "C06_pell_lucas_identity_and_mod5_filter",
+      "sha256": "c4a1b42e7f417e77974d410ccb3fca2ec597b71e901a0e19dc919c07bc364211"
+    },
+    {
+      "mode": "PELL_LUCAS_CLASSIFICATION_AND_PINNING",
+      "name": "C07_lind_singmaster_interiority_and_values",
+      "sha256": "b03f1cad6eb429a6751e69bfc4ed26ead50bfcbf0cd4cac973f0a0cf43fb6260"
+    },
+    {
+      "mode": "PELL_LUCAS_CLASSIFICATION_AND_PINNING",
+      "name": "C08_golden_entropy_and_exact_binet_lucas_identities",
+      "sha256": "4780bee9aab3a5e99f81d02d837509ba5502e779b6a7b7d0aa4a8a8630a70491"
+    },
+    {
+      "mode": "MULTIPLICITY_PARITY_AND_RESIDUE_MONOTONICITY",
+      "name": "C09_exhaustive_multiplicity_parity_up_to_5000",
+      "sha256": "c4fb3ddee2bc7012396552a2e1e88ab215a2e419139aa7068cd21be69047714a"
+    },
+    {
+      "mode": "MULTIPLICITY_PARITY_AND_RESIDUE_MONOTONICITY",
+      "name": "C10_telescoping_kk_over_kfact",
+      "sha256": "b50c5dc7274f383ff5a6433b23bdccfa81631068b8e3e0eda9dab92b26cca046"
+    },
+    {
+      "mode": "MULTIPLICITY_PARITY_AND_RESIDUE_MONOTONICITY",
+      "name": "C11_strict_residue_monotonicity_k1_to_20",
+      "sha256": "d9bf71564ca54f2632ffe60ef48659c70205a7a3b28f083959c0787e95179046"
+    },
+    {
+      "mode": "MULTIPLICITY_PARITY_AND_RESIDUE_MONOTONICITY",
+      "name": "C12_residue_uniform_lower_bound_1_over_e",
+      "sha256": "0d13094a2efc9fa2b0d32140898fc7322297d1c019dcb5104fc78e7a355a20fb"
+    },
+    {
+      "mode": "PELLIAN_I24_AND_RATIO_BLOCKS",
+      "name": "C13_pellian_I24_recurrence_and_exponential_gap",
+      "sha256": "173cf1f90ad8e95aa39db009c8afed2a51baa64bc88954539fbd71455ec79cd1"
+    },
+    {
+      "mode": "PELLIAN_I24_AND_RATIO_BLOCKS",
+      "name": "C14_polynomial_square_uniqueness_m3_to_9",
+      "sha256": "a855c8a1813da99e97a98b41ecf9ba1770f6e871bba1b1c42e523cdae69e316a"
+    },
+    {
+      "mode": "PELLIAN_I24_AND_RATIO_BLOCKS",
+      "name": "C15_ratio_block_E1_uniform_sqrt_convergence",
+      "sha256": "3aa009044a9f30491c71324a2d934d9bf03ba2f9db60a006b9292038f75bd9dd"
+    },
+    {
+      "mode": "PELLIAN_I24_AND_RATIO_BLOCKS",
+      "name": "C16_lind_singmaster_ratio_block_c0_witness",
+      "sha256": "8c1b267e525c07364c40894e08f2b3e58e38a57a500b075c90b7e111efef4ed8"
+    }
+  ],
+  "manifest_sha256": "edbc1dab8c6e33fe5eed385b199f1c30755ea044ec573b6daa190a9849eb6747",
+  "paper": "Paper 141 - Centered Falling-Factorial Bounds, Quadratic Overshoot Barrier, Pell-Lucas Classification, Residue Monotonicity, and Pellian Uniqueness for Pascal's Triangle"
+}

@@ -1,0 +1,51 @@
+{
+  "mode": "PELLIAN_I24_AND_RATIO_BLOCKS",
+  "name": "C14_polynomial_square_uniqueness_m3_to_9",
+  "payload": {
+    "rows": [
+      {
+        "2m": 6,
+        "m": 3,
+        "ratio_half_over_ub": "21/5",
+        "ub_on_2_3_lt_half_val": true
+      },
+      {
+        "2m": 8,
+        "m": 4,
+        "ratio_half_over_ub": "3003/400",
+        "ub_on_2_3_lt_half_val": true
+      },
+      {
+        "2m": 10,
+        "m": 5,
+        "ratio_half_over_ub": "7293/640",
+        "ub_on_2_3_lt_half_val": true
+      },
+      {
+        "2m": 12,
+        "m": 6,
+        "ratio_half_over_ub": "323323/20480",
+        "ub_on_2_3_lt_half_val": true
+      },
+      {
+        "2m": 14,
+        "m": 7,
+        "ratio_half_over_ub": "676039/32768",
+        "ub_on_2_3_lt_half_val": true
+      },
+      {
+        "2m": 16,
+        "m": 8,
+        "ratio_half_over_ub": "13572783/524288",
+        "ub_on_2_3_lt_half_val": true
+      },
+      {
+        "2m": 18,
+        "m": 9,
+        "ratio_half_over_ub": "661188429/20971520",
+        "ub_on_2_3_lt_half_val": true
+      }
+    ]
+  },
+  "sha256": "a855c8a1813da99e97a98b41ecf9ba1770f6e871bba1b1c42e523cdae69e316a"
+}

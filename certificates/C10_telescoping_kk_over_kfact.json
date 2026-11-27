@@ -1,0 +1,12 @@
+{
+  "mode": "MULTIPLICITY_PARITY_AND_RESIDUE_MONOTONICITY",
+  "name": "C10_telescoping_kk_over_kfact",
+  "payload": {
+    "all_exact": true,
+    "k_range": [
+      1,
+      15
+    ]
+  },
+  "sha256": "b50c5dc7274f383ff5a6433b23bdccfa81631068b8e3e0eda9dab92b26cca046"
+}

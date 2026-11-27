@@ -1,0 +1,17 @@
+{
+  "mode": "PELL_LUCAS_CLASSIFICATION_AND_PINNING",
+  "name": "C08_golden_entropy_and_exact_binet_lucas_identities",
+  "payload": {
+    "binet_5ki_eq_L4ip3_minus_4": true,
+    "binet_5ni_eq_L4ip5_minus_1": true,
+    "phi4_Zphi": [
+      2,
+      3
+    ],
+    "phi5_Zphi": [
+      3,
+      5
+    ]
+  },
+  "sha256": "4780bee9aab3a5e99f81d02d837509ba5502e779b6a7b7d0aa4a8a8630a70491"
+}

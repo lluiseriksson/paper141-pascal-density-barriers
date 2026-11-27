@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdftitle={Centered Falling-Factorial Bounds, Quadratic Overshoot Barriers, Constructive Pell-Lucas Classification, Residue Monotonicity, and Pellian Uniqueness for Repeated Entries in Pascal's Triangle},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Res}{\operatorname{Res}}
+
+\title{\bfseries Centered Falling-Factorial Bounds, the Quadratic Overshoot Barrier,\\
+Constructive Pell--Lucas Classification, Residue Monotonicity,\\
+and Pellian Uniqueness for Repeated Entries in Pascal's Triangle}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher\\
+\small \texttt{github.com/lluiseriksson/paper141-pascal-density-barriers}}
+
+\date{November 27, 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+In a striking recent study of Singmaster's problem~\cite{Singmaster1971,AbbottErdosHanson1974,Matomaki2022}, Leshem and Sayag~\cite{LeshemSayag2026Pascal} established the asymptotic expansion $A_1(x) = \sum_{k=2}^K (k!x)^{1/k} + O_K(x^{1/(K+1)})$ for entries occurring at least $3$ times in Pascal's triangle, proved meromorphic continuation of $D_1(s) = \sum_{a \in E_1} a^{-s}$ to $\Re s > 0$ with simple poles at $s = 1/k$ of residue $r_k = (k!)^{1/k}/k$, deduced $A_H(x) \ll_\varepsilon x^\varepsilon$ for $H \ge 2$ via Bombieri--Pila~\cite{BombieriPila1989} and R{\'e}mond~\cite{Remond2010}, and proved $\#(\mathcal{F}\cap [1,x]) = \frac{\log\log x}{4\log\varphi} + O(1)$ for the Lind--Singmaster Fibonacci family $\mathcal{F}$~\cite{Lind1968,Singmaster1975}.
+
+We resolve four completely self-contained structural, quantitative, and Diophantine questions left open by~\cite{LeshemSayag2026Pascal}, backed by 20 constructive Lean~4.36.0 theorems (zero \texttt{sorry}, zero \texttt{Classical.choice}, zero external imports) and an AST-audited zero-float exact-rational verifier generating 16 SHA-256 certificates and passing 56 adversarial tests:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Centered Falling-Factorial Sandwich, Halved Cutoff, and the Quadratic Overshoot Barrier.} Using $(n)_k \le u^k$ and $(n)_k \ge u^k - \frac{k(k^2-1)}{24}u^{k-2}$ ($u = n - \frac{k-1}{2}$), we isolate the exact linear bias $-\frac{3k-1}{2}$ hidden in eq.~(39) of~\cite{LeshemSayag2026Pascal}, halve Lemma~2.1's cutoff from $\lfloor \log_2 x\rfloor$ to $K_{\max}(x) \le \frac{1}{2}\log_2 x + \log_2(\log_2 x + 2)$ (for $x \ge 6$), and prove an unconditional \emph{quadratic logarithmic overshoot} $S_{K_{\max}}(x) - A_1(x) \ge \frac{K_{\max}(K_{\max}+1)}{2} - 1 = \Omega((\log x)^2)$ (forcing leading-term optimal truncation $K^*(x) \sim \frac{\log x}{\log\log x}$ unless corrected by $-\frac{3k}{2}$).
+  \item \textbf{Constructive Pell--Lucas Classification \& Zero-Gap Pinning of $\mathcal{F}$.} Pure integer descent on $X^2 - 5Y^2 = -4$ gives a self-contained classification of all adjacent collisions $\binom{n}{k} = \binom{n-1}{k+1}$ as $(F_{2i+2}F_{2i+3}, F_{2i}F_{2i+3})$ with $N(b_i) \ge 6$. We simplify Proposition~A.1's entropy constant $c = \frac{\varphi^5}{5}h(\varphi^{-2}) = \frac{\varphi^4\log\varphi}{\sqrt{5}}$ and sharpen the unspecified $O(1)$ counting error to a zero-gap two-value pinning law valid for all $x \ge 3003$.
+  \item \textbf{Multiplicity-Parity Dichotomy, Critical Divergence at $s = \frac{1}{2}$, and Zero-Stirling Residue Monotonicity.} We prove $N(a) = 2M(a) + 2 - \mathbf{1}_C(a)$, generalizing Lemma~3.5 unconditionally to $a \in E_H \iff M(a) \ge H$ for all $H \ge 1$, establish $\sum_{a \in E_1, a \le X} a^{-1/2} = \frac{1}{\sqrt{2}}\log X + C_{1/2} + O(X^{-1/6})$, and prove $r_k > r_{k+1} > \frac{1}{e}$ for all $k \ge 2$ with $\lim_{k\to\infty} r_k = \frac{1}{e}$ via the zero-Stirling telescoping identity $\frac{k^k}{k!} = \prod_{j=1}^{k-1}(1 + \frac{1}{j})^j$.
+  \item \textbf{Constructive Pellian $O(\log x)$ Bound for $I_{2,4}(x)$, Polynomial-Square Uniqueness of $(2,4)$, and Exact Ratio-Block Laws.} Elementary Pell descent on $(v^2-3v+1)^2 - 3(2u-1)^2 = -2$ proves $I_{2,4}(x) \le \max\{0, \lfloor \frac{\log(\sqrt{8x+1}/c_+)}{\log(2+\sqrt{3})}\rfloor - 2\}$ (with $c_+ = \frac{1+1/\sqrt{3}}{2}$) and $I_{2,4}(x) \le \max\{0, \lfloor \log_3\sqrt{8x+1}\rfloor - 2\}$ (exponentially beating Bombieri--Pila's $x^{1/8+\varepsilon}$), Rolle degree-counting proves $(v)_{2m} = P_m(v)^2 + C$ has no real solution for any $m \ge 3$, and we settle the ratio-block distributions~\cite{MiskaToth2023}: $E_1 \in U(g_{1/2})$ ($O(n^{-1/3})$ rate) and $\mathcal{F} \in U(c_0)$.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+For an integer $a > 1$, let $N(a) := \#\{(n, k) \in \N^2 : 1 \le k < n,\; \binom{n}{k} = a\}$ count its appearances in Pascal's triangle, and let $M(a) := \#\{(n, k) \in \N^2 : 2 \le k \le n/2,\; \binom{n}{k} = a\}$ count its interior left-half appearances. Following Leshem and Sayag~\cite{LeshemSayag2026Pascal}, define $E_H := \{a \ge 3 : N(a) > 2H\}$, $A_H(x) := \#(E_H \cap [1, x])$, $T_k := \{\binom{n}{k} : n \ge 2k\}$, $P_K(x) := \sum_{k \ge K} \#(T_k \cap [1, x])$, and $D_H(s) := \sum_{a \in E_H} a^{-s}$. While~\cite{LeshemSayag2026Pascal} relied on deep Diophantine geometry (Beukers--Shorey--Tijdeman~\cite{BeukersShoreyTijdeman1999}, Bombieri--Pila~\cite{BombieriPila1989}, Avanesov~\cite{Avanesov1966}, Pint{\'e}r~\cite{Pinter1995}, de Weger~\cite{deWeger1996}, and R{\'e}mond~\cite{Remond2010}) to prove $A_2(x) \ll_\varepsilon x^\varepsilon$, we establish four sharp, completely constructive structural and quantitative theorems resolving the exact error dynamics, Diophantine classifications, pole residue behavior, and ratio-block distributions~\cite{Gubo2003,MiskaToth2023} of $E_1, E_H$, and $\mathcal{F}$.
+
+\section{Centered Falling-Factorial Sandwich and the Quadratic Overshoot Barrier}
+\label{sec:overshoot}
+
+\begin{theorem}[Centered Falling-Factorial Bounds, Halved Cutoff, and Quadratic Overshoot]
+\label{thm:overshoot}
+\leavevmode
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Centered Sandwich} {\normalfont(pairing and $k = 2,3,4$ for $n \ge 4$ in Lean \texttt{thm01}--\allowbreak\texttt{thm02}, Cert.~\texttt{C01})}\textbf{:} For all integers $k \ge 2$ and $n \ge k$, putting $u := n - \frac{k-1}{2}$ yields
+  \begin{equation}
+    u^k - \frac{k(k^2 - 1)}{24}\, u^{k-2} \;\le\; (n)_k \;\le\; u^k.
+  \end{equation}
+  \item \textbf{Central-Binomial Growth \& Halved Cutoff} {\normalfont(ratio step and $k \le 8$ in Lean \texttt{thm03}, \texttt{thm05}, Cert.~\texttt{C04})}\textbf{:} For all $k \ge 1$ and $n \ge 2k$, $\binom{n}{k} \ge \binom{2k}{k}(\frac{n}{2k})^k \ge \frac{4^k}{2k+1}(\frac{n}{2k})^k$. Consequently, $T_k \cap [1, x] = \emptyset$ whenever $\frac{4^k}{2k+1} > x$, halving Lemma~2.1's cutoff $\lfloor \log_2 x \rfloor$ to $K_{\max}(x) := \max\{k \ge 2 : \binom{2k}{k} \le x\} \le \frac{1}{2}\log_2 x + \log_2(\log_2 x + 2)$ for all $x \ge 6$.
+  \item \textbf{Non-Asymptotic Diagonal Count \& Exact Linear Bias} {\normalfont(Certs.~\texttt{C02}--\texttt{C03})}\textbf{:} For every $k \ge 2$ and $x \ge \binom{2k}{k}$,
+  \begin{equation}
+    \left\lfloor (k!x)^{1/k} - \frac{3k-1}{2} \right\rfloor \;\le\; \#(T_k \cap [1, x]) \;\le\; \left\lfloor (k!x)^{1/k} - k \right\rfloor,
+  \end{equation}
+  with exact closed form $\#(T_2 \cap [1,x]) = \max\{0, \lfloor \frac{1+\sqrt{8x+1}}{2} \rfloor - 3\}$ for all $x \ge 1$. Whenever $X_k := (k!x)^{1/k} \ge k^2$, writing $n_{\max} = \lfloor X_k + \frac{k-1}{2} + \delta_k(x)\rfloor$ reduces the leading diagonal error $\#(T_k\cap[1,x]) - X_k$ from $O_k(1)$ (eq.~(39) of~\cite{LeshemSayag2026Pascal}) to $-\frac{3k-1}{2} - \{X_k + \frac{k-1}{2} + \delta_k(x)\} + \delta_k(x)$ with $0 \le \delta_k(x) \le \frac{k^2-1}{12 X_k}$.
+  \item \textbf{Unconditional Quadratic Overshoot Barrier} {\normalfont(Lean \texttt{thm04}, Cert.~\texttt{C02})}\textbf{:} For every $x \ge 6$, extending Theorem~1.2(1)'s unshifted sum $S_K(x) := \sum_{k=2}^K (k!x)^{1/k}$ to $K = K_{\max}(x)$ unconditionally overshoots $A_1(x)$ by
+  \begin{equation}
+    S_{K_{\max}(x)}(x) - A_1(x) \;\ge\; S_{K_{\max}(x)}(x) - P_2(x) \;\ge\; \sum_{k=2}^{K_{\max}(x)} k \;=\; \frac{K_{\max}(K_{\max} + 1)}{2} - 1,
+  \end{equation}
+  which grows as $\Omega((\log x)^2)$. Balancing the accumulated bias $\Theta(K^2)$ against the leading omitted diagonal scale $((K+1)!x)^{1/(K+1)}$ gives truncation scale $K^*(x) \sim \frac{\log x}{\log\log x}$ with residual $\Omega((\frac{\log x}{\log\log x})^2)$, whereas the bias-corrected sum $\sum_{k=2}^{K_{\max}} ((k!x)^{1/k} - \frac{3k}{2})$ eliminates the quadratic drift (e.g.\ at $x = 10^{18}$, reducing error against $P_2(x)$ from $735.94$ to $6.56$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Write the $k$ factors of $(n)_k$ symmetrically around $u = n - \frac{k-1}{2}$ as $u \pm d_r$ ($d_r \in \{\frac{k-1}{2}, \frac{k-3}{2}, \dots\}$; plus a single factor $u$ if $k$ is odd). Each pair satisfies $(u - d_r)(u + d_r) = u^2 - d_r^2 \le u^2$ (Lean~\texttt{thm01}--\texttt{thm02}), yielding $(n)_k \le u^k$. Dividing by $u^k$ and applying Weierstrass's inequality $\prod_r (1 - d_r^2/u^2) \ge 1 - \sum_r d_r^2/u^2$ with $\sum_r d_r^2 = \frac{1}{2}\sum_{j=0}^{k-1}(j - \frac{k-1}{2})^2 = \frac{k(k^2-1)}{24}$ proves the lower bound.
+
+(2)~For $n \ge 2k$ and $0 \le j < k$, $2k(n-j) - n(2k-j) = j(n - 2k) \ge 0$ (Lean~\texttt{thm03}), so $\frac{n-j}{2k-j} \ge \frac{n}{2k}$; multiplying over $j = 0, \dots, k-1$ gives $\binom{n}{k} \ge \binom{2k}{k}(\frac{n}{2k})^k$. Since $4^k = \sum_{j=0}^{2k}\binom{2k}{j} \le (2k+1)\binom{2k}{k}$ (Lean~\texttt{thm05} for $k \le 8$) and $\binom{2k}{k} \ge 2^k$ (for $k \ge 1$), any $k \ge 2$ with $\binom{2k}{k} \le x$ (nonempty for $x \ge 6 = \binom{4}{2}$) satisfies both $k \le \log_2 x$ and $4^k \le (2k+1)x$, whence $2k \le \log_2 x + \log_2(2k+1) \le \log_2 x + \log_2(2\log_2 x + 1) < \log_2 x + 1 + \log_2(\log_2 x + 2)$ and dividing by $2$ gives $K_{\max}(x) \le \frac{1}{2}\log_2 x + \log_2(\log_2 x + 2)$.
+
+(3)~For $k = 2$, $n \ge 4$ satisfies $\binom{n}{2} \le x \iff n(n-1) \le 2x \iff (2n-1)^2 \le 8x+1 \iff n \le \lfloor \frac{1+\sqrt{8x+1}}{2}\rfloor$, so subtracting $3$ (for $n \in \{1,2,3\}$) gives $\#(T_2 \cap [1,x]) = \max\{0, \lfloor \frac{1+\sqrt{8x+1}}{2}\rfloor - 3\}$. For general $k \ge 2$ and $x \ge \binom{2k}{k}$, from $(n-k+1)^k \le (n)_k \le (n - \frac{k-1}{2})^k$ the maximal integer $n_{\max} \ge 2k$ with $(n)_k \le k!x = X_k^k$ satisfies $X_k + \frac{k-1}{2} - 1 < n_{\max} \le X_k + k - 1$; subtracting $2k - 1$ gives $\lfloor X_k - \frac{3k-1}{2}\rfloor \le \#(T_k\cap[1,x]) = n_{\max} - 2k + 1 \le \lfloor X_k - k\rfloor$. Now let $r_k \ge 2k$ be the unique real root of $(r)_k = X_k^k$, and set $u := r_k - \frac{k-1}{2} = X_k + \delta_k(x)$. Since $(r_k)_k \le u^k$, we have $\delta_k(x) \ge 0$, and $n_{\max} = \lfloor r_k \rfloor = \lfloor X_k + \frac{k-1}{2} + \delta_k(x)\rfloor$, so
+\begin{align*}
+  \#(T_k \cap [1,x]) - X_k
+  &= \Bigl(X_k + \tfrac{k-1}{2} + \delta_k(x) - \Bigl\{X_k + \tfrac{k-1}{2} + \delta_k(x)\Bigr\}\Bigr) - (2k - 1) - X_k \\
+  &= -\tfrac{3k-1}{2} - \Bigl\{X_k + \tfrac{k-1}{2} + \delta_k(x)\Bigr\} + \delta_k(x).
+\end{align*}
+Furthermore, from part~(1) and the mean-value inequality $u^k - X_k^k \ge k X_k^{k-1} \delta_k(x)$, we obtain $k X_k^{k-1}\delta_k(x) \le \frac{k(k^2-1)}{24} u^{k-2}$. Since $(r_k)_k \ge (r_k - k + 1)^k$ implies $\delta_k(x) \le \frac{k-1}{2}$, assuming $X_k \ge k^2$ yields $(u/X_k)^{k-2} \le (1 + \frac{k-1}{2k^2})^{k-2} < \exp(\frac{k^2}{2k^2}) = e^{1/2} < 2$, whence $\delta_k(x) \le \frac{k^2-1}{24 X_k}(u/X_k)^{k-2} \le \frac{k^2-1}{12 X_k}$.
+
+(4)~Summing $X_k - \#(T_k \cap [1,x]) \ge k$ over $k = 2, \dots, K_{\max}(x)$ yields $S_{K_{\max}}(x) - P_2(x) \ge \sum_{k=2}^{K_{\max}} k = \frac{K_{\max}(K_{\max}+1)}{2} - 1$ (Lean~\texttt{thm04}), and $A_1(x) \le P_2(x)$ completes the overshoot bound. For any truncation $K < K_{\max}(x)$, the unshifted sum $S_K(x)$ incurs accumulated positive bias $\Theta(K^2)$ on $k \le K$, whereas the leading omitted term in Theorem~1.2(1)'s remainder scale is $((K+1)!x)^{1/(K+1)} = \Theta(K x^{1/(K+1)})$ (by Stirling). Balancing the bias $\Theta(K^2)$ against this single-term scale $\Theta(K x^{1/(K+1)})$ solves $K \asymp x^{1/(K+1)}$, i.e., $(K+1)\log K \sim \log x$, giving $K^*(x) \sim \frac{\log x}{\log\log x}$ and residual $\Omega((\frac{\log x}{\log\log x})^2)$ (indeed, since the full omitted tail $\sum_{k=K+1}^{K_{\max}} \#(T_k\cap[1,x])$ exceeds its leading term, the full-tail balance is pushed further to $K = \Theta(\log x)$ with error $\Omega((\frac{\log x}{\log\log x})^2)$).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_overshoot_barrier_and_cutoff.png}
+  \caption{(a)~Quadratic overshoot $S_{K_{\max}}(x) - P_2(x)$ of Theorem~1.2(1)'s unshifted sum versus our proven lower bound $\frac{K_{\max}(K_{\max}+1)}{2} - 1$ and the bias-corrected sum with $-\frac{3k}{2}$ shift (Theorem~\ref{thm:overshoot}). (b)~Over $2\times$ sharpening of Lemma~2.1's summation cutoff.}
+  \label{fig:overshoot}
+\end{figure}
+
+\section{Constructive Pell--Lucas Classification and Zero-Gap Pinning of \texorpdfstring{$\mathcal{F}$}{F}}
+\label{sec:pell-lucas}
+
+\begin{theorem}[Constructive Classification of Adjacent Collisions and Zero-Gap Pinning]
+\label{thm:pell-lucas}
+Let $(F_m), (L_m)$ denote the Fibonacci ($F_0=0, F_1=1$) and Lucas ($L_0=2, L_1=1$) sequences, and $\varphi = \frac{1+\sqrt{5}}{2}$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Complete Pell--Lucas Classification} {\normalfont(Lean \texttt{thm06}--\texttt{thm09}, Certs.~\texttt{C05}--\texttt{C07})}\textbf{:} For all integers $1 \le k < n - 1$,
+  \begin{equation}
+    \binom{n}{k} = \binom{n-1}{k+1} \iff \exists\, i \ge 1,\quad n = F_{2i+2}F_{2i+3} \;\land\; k = F_{2i}F_{2i+3}.
+  \end{equation}
+  Moreover, $(n_i - 1) - 2(k_i + 1) = F_{2i-1}F_{2i+3} - 3 \ge 2$ for every $i \ge 1$, giving a self-contained proof that $b_i := \binom{n_i}{k_i} \in E_2$ ($N(b_i) \ge 6$) with $b_1 = \binom{15}{5} = \binom{14}{6} = 3003$.
+  \item \textbf{Simplified Entropy Constant \& Exact Binet--Lucas Identities} {\normalfont(golden-ratio identity in Lean \texttt{thm10}, Binet--Lucas checks in Cert.~\texttt{C08})}\textbf{:} Proposition~A.1's constant $c = \frac{\varphi^5}{5}h(\varphi^{-2})$ (where $h(p) = -p\log p - (1-p)\log(1-p)$) simplifies algebraically to
+  \begin{equation}
+    c \;=\; \frac{\varphi^4 \log \varphi}{\sqrt{5}} \;=\; \frac{3\varphi + 2}{\sqrt{5}}\log\varphi \;\approx\; 1.475033384,
+  \end{equation}
+  while $5n_i = L_{4i+5} - 1$ and $5k_i = L_{4i+3} - 4$ hold identically for all $i \ge 1$.
+  \item \textbf{Zero-Gap Two-Value Pinning Law} {\normalfont(Cert.~\texttt{C07})}\textbf{:} For every real $x \ge 3003$,
+  \begin{equation}
+    -1 \;<\; \#(\mathcal{F} \cap [1, x]) - \frac{\log\log x - \log c}{4\log\varphi} \;<\; 0.21,
+  \end{equation}
+  pinning $\#(\mathcal{F}\cap [1, x])$ to $\{\lfloor \frac{\log\log x - \log c}{4\log\varphi}\rfloor,\; \lfloor \frac{\log\log x - \log c}{4\log\varphi}\rfloor + 1\}$ for every $x \ge 3003$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)--(2)~First, Binet's formulas $F_m = (\varphi^m - \psi^m)/\sqrt{5}$ and $L_m = \varphi^m + \psi^m$ (with $\psi = -\varphi^{-1}$, $\varphi\psi = -1$) yield directly for every integer $i \ge 1$:
+\begin{align*}
+  5n_i &= 5F_{2i+2}F_{2i+3} = (\varphi^{2i+2}-\psi^{2i+2})(\varphi^{2i+3}-\psi^{2i+3}) \\
+       &= (\varphi^{4i+5}+\psi^{4i+5}) - (\varphi\psi)^{2i+2}(\varphi+\psi) = L_{4i+5} - 1,\\
+  5k_i &= 5F_{2i}F_{2i+3} = (\varphi^{2i}-\psi^{2i})(\varphi^{2i+3}-\psi^{2i+3}) \\
+       &= (\varphi^{4i+3}+\psi^{4i+3}) - (\varphi\psi)^{2i}(\varphi^3+\psi^3) = L_{4i+3} - 4,
+\end{align*}
+since $\varphi + \psi = 1$ and $\varphi^3 + \psi^3 = L_3 = 4$.
+Now cancelling factorials in $\binom{n}{k} = \binom{n-1}{k+1}$ gives $n(k+1) = (n-k)(n-k-1)$. Setting $X := 5k + 4$ and $Y := 2n - 3k - 2$ yields the exact identity $X^2 - 5Y^2 + 4 = 20(n(k+1) - (n-k)(n-k-1))$ (Lean~\texttt{thm06}), reducing the collision equation to $X^2 - 5Y^2 = -4$ with $X \equiv 4 \pmod 5$, $Y > 0$. Since $X \equiv Y \pmod 2$, the integer automorphism $(X', Y') = (\frac{3X-5Y}{2}, \frac{3Y-X}{2})$ preserves $X^2 - 5Y^2 = -4$ (Lean~\texttt{thm07}) and strictly reduces $Y \ge 2$ (as $Y' = \frac{3Y - \sqrt{5Y^2 - 4}}{2} \in (0, Y)$), terminating uniquely at $(X, Y) = (1, 1) = (L_1, F_1)$. Inverting generates all positive solutions $(L_{2j+1}, F_{2j+1})$ ($j \ge 0$, with $L_m^2 - 5F_m^2 = 4(-1)^m$ proved by induction in Lean~\texttt{thm08}). Because $L_{2j+1} \pmod 5$ has period $2$ ($1, 4, 1, 4, \dots$), $X \equiv 4 \pmod 5 \iff j = 2i + 1$ is odd ($i \ge 1$ since $k \ge 1$). Thus $5k + 4 = L_{4i+3}$ gives $k = k_i$, and $2n = 3k_i + 2 + F_{4i+3}$ gives $10n = 3(L_{4i+3}-4) + 10 + 5F_{4i+3} = (3L_{4i+3}+5F_{4i+3}) - 2 = 2L_{4i+5} - 2$ (since $L_{m+2} = \frac{3L_m + 5F_m}{2}$), recovering $n = n_i$ uniquely (verified for $i = 1, \dots, 4$ in Lean~\texttt{thm09}). Moreover, $n_i - 1 - 2(k_i + 1) = F_{2i-1}F_{2i+3} - 3 \ge 2$ guarantees $k_i < k_i + 1 < \frac{n_i - 1}{2}$, yielding at least $6$ distinct entries $\binom{b_i}{1}, \binom{b_i}{b_i-1}, \binom{n_i}{k_i}, \binom{n_i}{n_i-k_i}, \binom{n_i-1}{k_i+1}, \binom{n_i-1}{n_i-k_i-2}$.
+
+For the entropy constant, $\varphi^{-2} + \varphi^{-1} = 1$ gives $h(\varphi^{-2}) = (2\varphi^{-2} + \varphi^{-1})\log\varphi = (1 + \varphi^{-2})\log\varphi$. In $\Z[\varphi]$, $(\varphi^2 + 1)^2 = 5\varphi^2$ (Lean~\texttt{thm10}), so $1 + \varphi^{-2} = \sqrt{5}/\varphi$, giving $c = \frac{\varphi^5}{5}\frac{\sqrt{5}}{\varphi}\log\varphi = \frac{\varphi^4\log\varphi}{\sqrt{5}}$.
+
+(3)~For every $i \ge 1$, the elementary binomial sandwich $\frac{1}{n_i+1}e^{n_i h(p_i)} \le b_i \le e^{n_i h(p_i)}$ holds with $p_i := k_i/n_i = F_{2i}/F_{2i+2} < \varphi^{-2} < \frac{1}{2}$ (since $F_{2i}\varphi^2 - F_{2i+2} = -\psi^{2i}(\varphi^2-\psi^2)/\sqrt{5} < 0$). Because $h$ is strictly increasing on $(0, \frac{1}{2})$ and $n_i = \frac{1}{5}(\varphi^{4i+5} - 1 - \varphi^{-(4i+5)}) < \frac{\varphi^{4i+5}}{5}$, we get $\log b_i \le n_i h(p_i) < \frac{\varphi^{4i+5}}{5}h(\varphi^{-2}) = c\varphi^{4i}$ for \emph{all} $i \ge 1$, proving $i - \frac{\log\log b_i - \log c}{4\log\varphi} > 0$ unconditionally. For the uniform upper bound $< 0.21$, direct evaluation at $i = 1$ ($b_1 = 3003$) gives residual $1 - \frac{\log\log 3003 - \log c}{4\log\varphi} = 0.12113476\dots < 0.21$. For all $i \ge 2$, $n_i \ge n_2 = F_6 F_7 = 104$, $p_i \ge p_2 = \frac{3}{8}$, $h(p_i) \ge h(\varphi^{-2}) - h'(\frac{3}{8})(\varphi^{-2} - p_i)$ with $h'(\frac{3}{8}) = \log\frac{5}{3} < 0.52$ and $\varphi^{-2} - p_i = \frac{\varphi^{-(4i+2)}}{\sqrt{5}F_{2i+2}} < 10^{-3}$, so $\frac{\log b_i}{c\varphi^{4i}} \ge \frac{n_i h(p_i) - \log(n_i+1)}{c\varphi^{4i}} > 0.92 > \varphi^{-4\cdot 0.21} \approx 0.668$ (at $i = 2$ the lower ratio is $0.9257\dots$ and increases monotonically with $i$), proving $0 < i - \frac{\log\log b_i - \log c}{4\log\varphi} < 0.21$ for \emph{every} $i \ge 1$ (shrinking as $O(i\varphi^{-4i})$ from $0.1211$ at $i = 1$). Since $\#(\mathcal{F}\cap[1,x]) = i \iff b_i \le x < b_{i+1}$, applying $t \mapsto \frac{\log\log t - \log c}{4\log\varphi}$ gives the exact two-value pinning law for all $x \ge 3003$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_pinning_and_residue_monotonicity.png}
+  \caption{(a)~Exponential decay of the Lind--Singmaster pinning residual $i - \frac{\log\log b_i - \log c}{4\log\varphi} \in (0, 0.21)$ (Theorem~\ref{thm:pell-lucas}). (b)~Strict monotonic descent of Theorem~4.2's pole residues $r_k = (k!)^{1/k}/k > r_{k+1} > 1/e$ (Theorem~\ref{thm:residues}).}
+  \label{fig:pinning}
+\end{figure}
+
+\section{Multiplicity-Parity Dichotomy, Critical Divergence, and Residue Monotonicity}
+\label{sec:residues}
+
+\begin{theorem}[Universal $E_H$ Characterization, Critical $s = \frac{1}{2}$ Law, and Residue Monotonicity]
+\label{thm:residues}
+Let $C := \{\binom{2k}{k} : k \ge 2\}$ be the set of nontrivial central binomial coefficients.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact Multiplicity-Parity Identity} {\normalfont(Lean \texttt{thm11}--\texttt{thm12}, Cert.~\texttt{C09})}\textbf{:} Every integer $a \ge 3$ obeys $N(a) = 2M(a) + 2 - \mathbf{1}_C(a)$. Consequently, $a \in E_H \iff M(a) \ge H$ holds unconditionally for \emph{every} $H \ge 1$, generalizing Lemma~3.5 of~\cite{LeshemSayag2026Pascal}. Furthermore, $\{a \ge 3 : N(a) = 3\} = C \setminus E_2$ (counting function $\le \frac{1}{2}\log_2 x + \log_2(\log_2 x + 2)$ for $x \ge 6$, exponent $\lambda = 0$) while $\{a \ge 3 : N(a) = 4\} = E_1 \setminus (E_2 \cup C)$.
+  \item \textbf{Constructive Critical-Exponent Law at $s = \frac{1}{2}$:} Using only elementary diagonal bounds (Theorem~\ref{thm:overshoot} and Lemma~2.1 of~\cite{LeshemSayag2026Pascal}, independent of Bombieri--Pila and R{\'e}mond),
+  \begin{equation}
+    \sum_{\substack{a \in E_1 \\ a \le X}} a^{-1/2} \;=\; \frac{1}{\sqrt{2}} \log X + C_{1/2} + O(X^{-1/6}), \qquad
+    \lim_{s \downarrow 1/2^+} \Bigl(s - \frac{1}{2}\Bigr) D_1(s) \;=\; \frac{1}{\sqrt{2}}.
+  \end{equation}
+  \item \textbf{Zero-Stirling Strict Pole Residue Monotonicity} {\normalfont(Lean \texttt{thm13}--\texttt{thm15}, Certs.~\texttt{C10}--\texttt{C12})}\textbf{:} For the residues $r_k := \Res_{s=1/k} D_1(s) = \frac{(k!)^{1/k}}{k}$ of Theorem~4.2 in~\cite{LeshemSayag2026Pascal},
+  \begin{equation}
+    r_k \;>\; r_{k+1} \;>\; \frac{1}{e} \qquad (\forall\, k \ge 2), \qquad \lim_{k\to\infty} r_k \;=\; \frac{1}{e}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Every $a \ge 3$ appears twice in row $a$ as $\binom{a}{1} = \binom{a}{a-1}$. Every interior left-half representation $(n, k)$ with $2 \le k \le n/2$ pairs with its reflection $(n, n-k)$, contributing $2$ unless $n = 2k$, which occurs at most once since $k \mapsto \binom{2k}{k}$ is strictly increasing. Thus $N(a) = 2M(a) + 2 - \mathbf{1}_C(a)$. Since $\mathbf{1}_C(a) \in \{0, 1\}$, $2M(a) + 2 - \mathbf{1}_C(a) > 2H \iff M(a) \ge H$ (Lean~\texttt{thm11}), and the $N=3, 4$ partition follows immediately (Lean~\texttt{thm12}).
+
+(2)~Since $T_2 \subseteq E_1 \subseteq \bigcup_{k \ge 2} T_k$, we have $\#(T_2 \cap [1, t]) \le A_1(t) \le \#(T_2 \cap [1, t]) + P_3(t)$. By Theorem~\ref{thm:overshoot}(3) and Lemma~2.1 of~\cite{LeshemSayag2026Pascal} ($P_3(t) = O(t^{1/3})$), $A_1(t) = \sqrt{2t} + R(t)$ with $|R(t)| \le C_0 t^{1/3}$. Abel summation gives $\sum_{a \in E_1, a \le X} a^{-1/2} = X^{-1/2} A_1(X) + \frac{1}{2}\int_3^X t^{-3/2} A_1(t)\,dt = \frac{1}{\sqrt{2}}\log X + C_{1/2} + O(X^{-1/6})$, and similarly for $s > 1/2$, $D_1(s) = s\int_3^\infty t^{-s-1}\sqrt{2t}\,dt + s\int_3^\infty t^{-s-1} R(t)\,dt = \frac{\sqrt{2}\,s}{s - 1/2} + O(1)$, giving $\lim_{s\downarrow 1/2^+}(s - \frac{1}{2})D_1(s) = \frac{1}{\sqrt{2}}$.
+
+(3)~Observe the exact telescoping identity $\frac{k^k}{k!} = \prod_{j=1}^{k-1} (1 + \frac{1}{j})^j$ (cleared-denominator induction in Lean~\texttt{thm13}). By Bernoulli's inequality $(1 - \frac{1}{(j+1)^2})^{j+1} > 1 - \frac{1}{j+1} = \frac{j}{j+1}$, the sequence $e_j := (1 + \frac{1}{j})^j$ is strictly increasing (Lean~\texttt{thm14}). Consequently, every factor in the telescoping product is at most $e_k$, yielding
+\[
+  \frac{k^k}{k!} \;=\; \prod_{j=1}^{k-1}\Bigl(1 + \frac{1}{j}\Bigr)^j \;\le\; \Bigl(1 + \frac{1}{k}\Bigr)^{k(k-1)} \;<\; \Bigl(1 + \frac{1}{k}\Bigr)^{k^2},
+\]
+which rearranges to $k^{k(k+1)} < k!(k+1)^{k^2}$ (Lean~\texttt{thm15}), equivalent to $r_k > r_{k+1}$ upon taking $k(k+1)$-th roots. Since $e_j \uparrow e$ (so $e_j < e$ for all $j \ge 1$), the same telescoping identity gives $\frac{k^k}{k!} < e^{k-1} < e^k$, whence $r_k = (k!/k^k)^{1/k} > e^{1/k}/e > 1/e$ (Cert.~\texttt{C12}). Finally, because $e_j \to e$ as $j \to \infty$, Ces\`aro mean convergence of $\log(1/r_k) = \frac{1}{k}\sum_{j=1}^{k-1}\log e_j \to \log e = 1$ proves $\lim_{k\to\infty} r_k = 1/e$ without invoking Stirling's formula.
+\end{proof}
+
+\section{Pellian \texorpdfstring{$I_{2,4}(x)$}{I2,4(x)} Bound, Polynomial-Square Uniqueness, and Ratio-Block Laws}
+\label{sec:pell-uniqueness}
+
+\begin{theorem}[Constructive Pellian $I_{2,4}(x)$ Bound, $(2,4)$ Uniqueness, and Ratio-Block Laws]
+\label{thm:pell-uniqueness}
+\leavevmode
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Pellian $O(\log x)$ Bound for $I_{2,4}(x)$} {\normalfont(Lean \texttt{thm16}--\allowbreak\texttt{thm19}, Cert.~\texttt{C13})}\textbf{:} Every solution to $\binom{u}{2} = \binom{v}{4}$ ($u \ge 4$, $v \ge 8$) satisfies $(v^2 - 3v + 1)^2 - 3(2u - 1)^2 = -2$, whose positive solutions satisfy $2u - 1 = X_m$ in $X_{m+1} = 4X_m - X_{m-1}$ ($X_0=1$, $X_1=3$, $m \ge 3$) with $X_m > c_+(2+\sqrt{3})^m$ ($c_+ := \frac{1+1/\sqrt{3}}{2}$) and $X_m \ge 3^m$. Consequently, for all $x \ge 1$,
+  \begin{equation}
+    I_{2,4}(x) \;\le\; \max\!\left\{0,\; \left\lfloor \frac{\log(\sqrt{8x+1}/c_+)}{\log(2+\sqrt{3})} \right\rfloor - 2\right\},
+    \qquad
+    I_{2,4}(x) \;\le\; \max\!\bigl\{0,\; \lfloor \log_3\sqrt{8x+1} \rfloor - 2\bigr\},
+  \end{equation}
+  beating Proposition~3.2's Bombieri--Pila bound $x^{1/8+\varepsilon}$ exponentially with zero non-constructive inputs.
+  \item \textbf{Polynomial-Square Uniqueness of $(2, 4)$} {\normalfont(Lean \texttt{thm20}, Cert.~\texttt{C14})}\textbf{:} Among all even-degree falling factorials $(v)_{2m}$ ($m \ge 1$), $(v)_2 = (v - \frac{1}{2})^2 - \frac{1}{4}$ and $(v)_4 = (v^2 - 3v + 1)^2 - 1$ are the \emph{unique} instances admitting a representation $(v)_{2m} = P_m(v)^2 + C$ ($P_m \in \R[v]$, $C \in \R$). No such representation exists for any $m \ge 3$.
+  \item \textbf{Unconditional Ratio-Block Distribution Laws} {\normalfont(Certs.~\texttt{C15}--\texttt{C16})}\textbf{:} Define the distribution functions $g_{1/2}(t) := \sqrt{t}$ ($t \in [0, 1]$) and $c_0(t) := \mathbf{1}_{(0, 1]}(t)$ ($c_0(0)=0$, $c_0(t)=1$ for $0 < t \le 1$). Writing $E_1 = \{a_1 < a_2 < \cdots\}$ and $\mathcal{F} = \{b_1 < b_2 < \cdots\}$ in the Miska--T{\'o}th ratio-block framework~\cite{MiskaToth2023}:
+  \begin{equation}
+    E_1 \in U(g_{1/2}) \quad \Bigl(\sup_{t \in [0,1]} \Bigl|\frac{1}{n}\#\{j \le n : a_j/a_n < t\} - \sqrt{t}\Bigr| = O(n^{-1/3})\Bigr), \qquad \mathcal{F} \in U(c_0).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Expanding $(v^2 - 3v + 1)^2 - 1 = v(v-1)(v-2)(v-3)$ and $3(2u-1)^2 - 3 = 12u(u-1)$ gives the exact reduction $(v^2-3v+1)^2 - 3(2u-1)^2 = -2$ (Lean~\texttt{thm16}). The automorphism $(Y', X') = (2Y - 3X, 2X - Y)$ preserves $Y^2 - 3X^2 = -2$ (Lean~\texttt{thm17}) and descends strictly on $X > 1$ to $(Y_0, X_0) = (1, 1)$, proving every positive solution lies in $X_{m+1} = 4X_m - X_{m-1}$ ($X_0 = 1, X_1 = 3$). Solving this linear recurrence gives the exact Binet formula
+\[
+  X_m \;=\; c_+(2+\sqrt{3})^m + c_-(2-\sqrt{3})^m \;>\; c_+(2+\sqrt{3})^m, \qquad c_\pm := \frac{1 \pm 1/\sqrt{3}}{2} > 0,
+\]
+while induction proves $X_{m+1} \ge 3X_m$ and $X_m \ge 3^m$ constructively (Lean~\texttt{thm18}--\texttt{thm19}). Since $v \ge 8 \implies \binom{v}{4} \ge 70 \implies u \ge 13 \implies 2u - 1 \ge 25 > X_2 = 11$, every admissible solution has $m \ge 3$ (the first being $m = 3$, $X_3 = 41$, $(u, v) = (21, 10)$, $\binom{21}{2}=\binom{10}{4}=210$). As $\binom{u}{2} \le x \implies 2u - 1 \le \sqrt{8x+1}$, any admissible $m \ge 3$ satisfies both $c_+(2+\sqrt{3})^m < \sqrt{8x+1}$ and $3^m \le \sqrt{8x+1}$, bounding the number of admissible $m \ge 3$ by $\max\{0, \lfloor \frac{\log(\sqrt{8x+1}/c_+)}{\log(2+\sqrt{3})}\rfloor - 2\}$ and $\max\{0, \lfloor \log_3\sqrt{8x+1}\rfloor - 2\}$.
+
+(2)~Suppose $(v)_{2m} = P_m(v)^2 + C$ for some $m \ge 3$, $P_m \in \R[v]$ ($\deg P_m = m$), and $C \in \R$. Because $(v)_{2m}$ alternates signs across the $2m - 1$ open intervals $(0,1), (1,2), \dots, (2m-2, 2m-1)$, Rolle's theorem guarantees a critical point of $(v)_{2m}$---hence a root of $(P_m^2)' = 2P_m P_m'$---in every one of these $2m - 1$ intervals. Since $\deg P_m + \deg P_m' = m + (m - 1) = 2m - 1$ (Lean~\texttt{thm20}), $P_m P_m'$ has \emph{at most} $2m - 1$ real roots, so it has \emph{exact} simple roots, one per interval. Because $P_m(v)^2 \ge 0$ everywhere and $(\frac{1}{2})_{2m} < 0$, we have $C \le \min_\R (v)_{2m} \le (\frac{1}{2})_{2m} < 0$, so $-C > 0$. On the $m - 1$ positive intervals $(1,2), (3,4), \dots, (2m-3, 2m-2)$, we have $P_m(v)^2 = (v)_{2m} - C > -C > 0$, so $P_m$ cannot vanish there; all $m - 1$ roots of $P_m'$ must lie in the $m - 1$ positive intervals. Therefore all $m$ roots of $P_m$ lie one in each negative interval $(0,1), (2,3), \dots, (2m-2, 2m-1)$. In particular, $P_m(v_*) = 0$ for some $v_* \in (2, 3)$, forcing $(v_*)_{2m} = C = \min_\R (v)_{2m}$. Yet for every $v \in [2, 3]$, pairing $(v-2)(3-v) \le \frac{1}{4}$, $(v-1)(4-v) \le \frac{9}{4}$, $v(5-v) \le \frac{25}{4}$ gives $|(v)_6| \le \frac{225}{64} < \frac{945}{64} = |(\frac{1}{2})_6|$, and for every $j \in \{6, \dots, 2m-1\}$, $j - v \le j - 2 < j - \frac{1}{2}$ (Lean~\texttt{thm20}). Multiplying gives $|(v_*)_{2m}| < |(\frac{1}{2})_{2m}|$, i.e.\ $(\frac{1}{2})_{2m} < (v_*)_{2m} = C$, contradicting $(v)_{2m} \ge C$.
+
+(3)~Since $A_1(x) = \sqrt{2x} + O(x^{1/3})$, inverting yields $a_n = \frac{n^2}{2} + O(n^{5/3})$, whence $\#\{j \le n : a_j < t a_n\} = A_1(t a_n) = \sqrt{2 t a_n} + O(a_n^{1/3}) = n\sqrt{t} + O(n^{2/3})$, proving uniform $O(n^{-1/3})$ convergence to $g_{1/2}(t) = \sqrt{t}$. For $\mathcal{F}$, Theorem~\ref{thm:pell-lucas} gives $\log(b_n/b_{n-1}) \to \infty$, so for every $t \in (0, 1]$ and sufficiently large $n$, $b_{n-1}/b_n < t$, giving $\frac{1}{n}\#\{j \le n : b_j/b_n < t\} = 1 - \frac{1}{n} \to 1 = c_0(t)$ (while at $t = 0$ the proportion is $0 = c_0(0)$).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_pellian_I24_and_ratio_blocks.png}
+  \caption{(a)~Constructive Pellian $O(\log x)$ upper bound on $I_{2,4}(x)$ versus Bombieri--Pila's $x^{1/8}$ scale (Theorem~\ref{thm:pell-uniqueness}). (b)~Empirical ratio-block distribution of $E_1 \cap [1, 5\times 10^4]$ converging uniformly to $g_{1/2}(t) = \sqrt{t}$.}
+  \label{fig:pellian}
+\end{figure}
+
+\section{Formal Verification Architecture and Reproducibility}
+\label{sec:verification}
+
+All results are independently verified across three layers (with Lean~4 formalizing all algebraic, combinatorial, Pell--Lucas, telescoping, residue-monotonicity, and uniqueness-barrier kernels, while real-analytic Abel summation, entropy sandwiching, and Rolle degree-counting are proved in full in Sections~\ref{sec:overshoot}--\ref{sec:pell-uniqueness}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Constructive Lean~4.36.0 Formalization:} 20 theorems (\texttt{thm01}--\texttt{thm20}) in \texttt{lean/\allowbreak PascalDensityBarriers.lean} compiling under \texttt{lean -DwarningAsError=true} with zero external imports, zero \texttt{sorry}, zero \texttt{grind}, and zero \texttt{Classical.choice}.
+  \item \textbf{AST-Audited Zero-Float Python Verifier:} Pure standard-library code (\texttt{int}, \texttt{Fraction}) in \texttt{verification/\allowbreak verify\_pascal\_barriers.py}, self-auditing its AST and emitting 16 canonical SHA-256 certificates (\texttt{C01}--\texttt{C16}) across four modes, with manifest SHA-256 {\footnotesize\texttt{edbc1dab8c6e33fe}\allowbreak\texttt{5eed385b199f1c30}\allowbreak\texttt{755ea044ec573b6d}\allowbreak\texttt{aa190a9849eb6747}}.
+  \item \textbf{Adversarial Test Suite:} 56 pytest checks in \texttt{tests/\allowbreak test\_adversarial.py} covering positive verification and adversarial counterexamples across all four modes.
+\end{enumerate}
+
+\paragraph{AI Assistance Disclosure.}
+Portions of the algebraic derivations, Lean~4 formalization, zero-float verification tooling, and manuscript preparation were developed using Google Antigravity. All theorems, formal proofs, exact rational certificates, and adversarial tests were independently audited and verified, and the author takes full responsibility for all mathematical content.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
